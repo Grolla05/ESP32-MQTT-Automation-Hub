@@ -1,0 +1,25 @@
+* Modelos simplificados, usados somente na simulacao do LTspice.
+* Nao representam o hardware real: servem para o esquema "fechar" e simular.
+
+* ESP32 DevKit (Central MQTT): regulador interno (VIN -> 3V3), entradas ADC em alta
+* impedancia, botoes com pull-up interno (~45k) e saidas GPIO (3,3 V, ~25 ohm)
+* simulando o firmware: LED em PWM, buzzer em 2 kHz e rele ligando aos 10 ms.
+.subckt ESP32_MQTT LDR POT BTN1 BTN2 LED BUZ RELE VIN V33 GNDP
+R_VIN VIN GNDP 250
+V_REG V33 GNDP 3.3
+R_LDR LDR GNDP 100Meg
+R_POT POT GNDP 100Meg
+R_B1 V33 BTN1 45k
+R_B2 V33 BTN2 45k
+V_LED nled GNDP PULSE(0 3.3 0 1u 1u 100u 200u)
+R_LED nled LED 25
+V_BUZ nbuz GNDP PULSE(0 3.3 0 1u 1u 250u 500u)
+R_BUZ nbuz BUZ 25
+V_REL nrel GNDP PULSE(0 3.3 10m 1u 1u 20m 40m)
+R_REL nrel RELE 25
+.ends ESP32_MQTT
+
+* Botao normalmente aberto
+.subckt BTN P1 P2
+R1 P1 P2 1G
+.ends BTN

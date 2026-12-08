@@ -1,0 +1,714 @@
+[
+  {
+    "id": "flow_hub",
+    "type": "tab",
+    "label": "Central MQTT ESP32",
+    "disabled": false,
+    "info": "Dashboard da Central MQTT de Automação (ESP32).\nBroker: Mosquitto local (host 'mosquitto' no docker-compose; troque para o IP do PC se rodar o Node-RED fora do Docker).\nUsuário/senha do broker: preencha no nó de configuração (credenciais não vão no export)."
+  },
+  {
+    "id": "broker_mosquitto",
+    "type": "mqtt-broker",
+    "name": "Mosquitto local",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "nodered-dashboard",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "ui_tab_casa",
+    "type": "ui_tab",
+    "name": "Casa",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "g_status",
+    "type": "ui_group",
+    "name": "Status",
+    "tab": "ui_tab_casa",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_sens",
+    "type": "ui_group",
+    "name": "Sensores",
+    "tab": "ui_tab_casa",
+    "order": 2,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_atu",
+    "type": "ui_group",
+    "name": "Atuadores",
+    "tab": "ui_tab_casa",
+    "order": 3,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_auto",
+    "type": "ui_group",
+    "name": "Automação",
+    "tab": "ui_tab_casa",
+    "order": 4,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "in_status",
+    "type": "mqtt in",
+    "name": "casa/esp32/status",
+    "topic": "casa/esp32/status",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "broker_mosquitto",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 60,
+    "wires": [
+      [
+        "txt_status"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "txt_status",
+    "type": "ui_text",
+    "group": "g_status",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "ESP32",
+    "label": "ESP32",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 450,
+    "y": 60,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "in_ldr",
+    "type": "mqtt in",
+    "name": "casa/esp32/sensor/ldr",
+    "topic": "casa/esp32/sensor/ldr",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "broker_mosquitto",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "gauge_ldr"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "gauge_ldr",
+    "type": "ui_gauge",
+    "name": "Luminosidade (LDR)",
+    "group": "g_sens",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "gtype": "gage",
+    "title": "Luminosidade (LDR)",
+    "label": "%",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "100",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 470,
+    "y": 120,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "in_pot",
+    "type": "mqtt in",
+    "name": "casa/esp32/sensor/pot",
+    "topic": "casa/esp32/sensor/pot",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "broker_mosquitto",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 180,
+    "wires": [
+      [
+        "gauge_pot"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "gauge_pot",
+    "type": "ui_gauge",
+    "name": "Potenciômetro",
+    "group": "g_sens",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "gtype": "gage",
+    "title": "Potenciômetro",
+    "label": "%",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "100",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 450,
+    "y": 180,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "in_btn1",
+    "type": "mqtt in",
+    "name": "casa/esp32/sensor/btn1",
+    "topic": "casa/esp32/sensor/btn1",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "broker_mosquitto",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 240,
+    "wires": [
+      [
+        "fmt_btn1",
+        "auto_sw"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "in_btn2",
+    "type": "mqtt in",
+    "name": "casa/esp32/sensor/btn2",
+    "topic": "casa/esp32/sensor/btn2",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "broker_mosquitto",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 300,
+    "wires": [
+      [
+        "fmt_btn2"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "fmt_btn1",
+    "type": "change",
+    "name": "1/0 -> texto",
+    "rules": [
+      {
+        "t": "change",
+        "p": "payload",
+        "pt": "msg",
+        "from": "1",
+        "fromt": "str",
+        "to": "apertado",
+        "tot": "str"
+      },
+      {
+        "t": "change",
+        "p": "payload",
+        "pt": "msg",
+        "from": "0",
+        "fromt": "str",
+        "to": "solto",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 440,
+    "y": 240,
+    "wires": [
+      [
+        "txt_btn1"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "txt_btn1",
+    "type": "ui_text",
+    "group": "g_sens",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "name": "Botão 1",
+    "label": "Botão 1",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 650,
+    "y": 240,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "fmt_btn2",
+    "type": "change",
+    "name": "1/0 -> texto",
+    "rules": [
+      {
+        "t": "change",
+        "p": "payload",
+        "pt": "msg",
+        "from": "1",
+        "fromt": "str",
+        "to": "apertado",
+        "tot": "str"
+      },
+      {
+        "t": "change",
+        "p": "payload",
+        "pt": "msg",
+        "from": "0",
+        "fromt": "str",
+        "to": "solto",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 440,
+    "y": 300,
+    "wires": [
+      [
+        "txt_btn2"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "txt_btn2",
+    "type": "ui_text",
+    "group": "g_sens",
+    "order": 4,
+    "width": 0,
+    "height": 0,
+    "name": "Botão 2",
+    "label": "Botão 2",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 650,
+    "y": 300,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "in_led_state",
+    "type": "mqtt in",
+    "name": "casa/esp32/led/state",
+    "topic": "casa/esp32/led/state",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "broker_mosquitto",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 380,
+    "wires": [
+      [
+        "slider_led"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "slider_led",
+    "type": "ui_slider",
+    "name": "LED (%)",
+    "label": "LED (%)",
+    "tooltip": "",
+    "group": "g_atu",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "outs": "end",
+    "topic": "",
+    "topicType": "str",
+    "min": 0,
+    "max": "100",
+    "step": 1,
+    "className": "",
+    "x": 440,
+    "y": 380,
+    "wires": [
+      [
+        "out_led"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "out_led",
+    "type": "mqtt out",
+    "name": "casa/esp32/cmd/led",
+    "topic": "casa/esp32/cmd/led",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker_mosquitto",
+    "x": 680,
+    "y": 380,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "in_rele_state",
+    "type": "mqtt in",
+    "name": "casa/esp32/rele/state",
+    "topic": "casa/esp32/rele/state",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "broker_mosquitto",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 440,
+    "wires": [
+      [
+        "sw_rele"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "sw_rele",
+    "type": "ui_switch",
+    "name": "Relé",
+    "label": "Relé (transistor)",
+    "tooltip": "",
+    "group": "g_atu",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "decouple": "true",
+    "topic": "",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "animate": false,
+    "className": "",
+    "x": 440,
+    "y": 440,
+    "wires": [
+      [
+        "out_rele"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "out_rele",
+    "type": "mqtt out",
+    "name": "casa/esp32/cmd/rele",
+    "topic": "casa/esp32/cmd/rele",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker_mosquitto",
+    "x": 680,
+    "y": 440,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "in_buz_state",
+    "type": "mqtt in",
+    "name": "casa/esp32/buzzer/state",
+    "topic": "casa/esp32/buzzer/state",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "broker_mosquitto",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 500,
+    "wires": [
+      [
+        "sw_buz"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "sw_buz",
+    "type": "ui_switch",
+    "name": "Buzzer",
+    "label": "Buzzer",
+    "tooltip": "",
+    "group": "g_atu",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "decouple": "true",
+    "topic": "",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "animate": false,
+    "className": "",
+    "x": 440,
+    "y": 500,
+    "wires": [
+      [
+        "out_buz"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "btn_bip",
+    "type": "ui_button",
+    "name": "Bip",
+    "group": "g_atu",
+    "order": 4,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "label": "Bip curto",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "BEEP",
+    "payloadType": "str",
+    "topic": "",
+    "topicType": "str",
+    "x": 440,
+    "y": 560,
+    "wires": [
+      [
+        "out_buz"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "out_buz",
+    "type": "mqtt out",
+    "name": "casa/esp32/cmd/buzzer",
+    "topic": "casa/esp32/cmd/buzzer",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker_mosquitto",
+    "x": 690,
+    "y": 530,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "auto_sw",
+    "type": "switch",
+    "name": "btn1 == 1 ?",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "1",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 440,
+    "y": 620,
+    "wires": [
+      [
+        "auto_toggle"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "auto_toggle",
+    "type": "change",
+    "name": "TOGGLE",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "TOGGLE",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 620,
+    "y": 620,
+    "wires": [
+      [
+        "out_rele_auto"
+      ]
+    ],
+    "z": "flow_hub"
+  },
+  {
+    "id": "out_rele_auto",
+    "type": "mqtt out",
+    "name": "cmd/rele (automação)",
+    "topic": "casa/esp32/cmd/rele",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker_mosquitto",
+    "x": 830,
+    "y": 620,
+    "wires": [],
+    "z": "flow_hub"
+  },
+  {
+    "id": "cmt_auto",
+    "type": "comment",
+    "name": "Automação: botão 1 do ESP32 alterna o relé via broker",
+    "info": "",
+    "x": 270,
+    "y": 660,
+    "wires": [],
+    "z": "flow_hub"
+  }
+]

@@ -1,0 +1,23 @@
+Montei uma central de automação com ESP32 falando MQTT, o protocolo padrão de IoT. 📡
+
+A ideia: sensores publicam, atuadores obedecem, e um broker próprio no meio. Um LDR, um potenciômetro e dois botões publicam leituras; um LED com PWM, um buzzer e um relé acionado por transistor recebem comandos e confirmam o próprio estado.
+
+O que tem no projeto:
+• Broker Mosquitto local em Docker, com usuário/senha e ACL (broker público = qualquer um lê e manda)
+• Árvore de tópicos casa/esp32/... com sensores, comandos, estados retained e status
+• LWT: se o ESP32 cair, o broker avisa "offline" sozinho
+• Reconexão não bloqueante com resubscribe e republicação do estado
+• Banda morta nos sensores: só publica quando a leitura muda de verdade
+• Anti-eco em três camadas para não cair em loop de comando/estado
+• Dashboard no Node-RED pronto para importar, com uma automação de exemplo
+• Lógica separada do hardware, com 58 testes automatizados (Unity)
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice e documentação no GitHub
+
+O que mais me ensinou: MQTT parece simples até o estado publicado voltar como comando. Separar os tópicos de estado dos de comando e publicar só em mudança resolveu o eco de vez.
+
+Código, esquemático, broker e dashboard no GitHub: https://github.com/Grolla05/ESP32-MQTT-Automation-Hub
+
+[adicionar foto/vídeo da montagem e do dashboard]
+
+#ESP32 #MQTT #IoT #Arduino #NodeRED #Mosquitto #Docker #Embedded #EngenhariaDeControleEAutomação #Maker #Portfólio

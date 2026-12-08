@@ -1,0 +1,34 @@
+# Broker Mosquitto local (+ Node-RED opcional) para a Central MQTT de Automação.
+#
+# 1) Crie os usuários (arquivo broker/config/passwd NÃO é versionado):
+#      docker compose run --rm mosquitto mosquitto_passwd -c -b /mosquitto/config/passwd esp32 <senha-esp32>
+#      docker compose run --rm mosquitto mosquitto_passwd -b /mosquitto/config/passwd nodered <senha-nodered>
+# 2) Suba tudo:  docker compose up -d
+# 3) Node-RED em http://localhost:1880 (instale node-red-dashboard pela Palette e importe dashboard/flows.json)
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    container_name: mqtt-hub-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+
+  nodered:
+    image: nodered/node-red:4.0.9
+    container_name: mqtt-hub-nodered
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered-data:/data
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:
+  nodered-data:

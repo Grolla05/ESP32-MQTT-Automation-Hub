@@ -1,0 +1,9 @@
+# ACL do Mosquitto: cada usuário só acessa o que precisa.
+
+# ESP32: publica sensores/estado/status e lê comandos da própria árvore.
+user esp32
+topic readwrite casa/esp32/#
+
+# Node-RED (dashboard): lê tudo da casa e manda comandos.
+user nodered
+topic readwrite casa/#
